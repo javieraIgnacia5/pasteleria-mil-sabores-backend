@@ -36,11 +36,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 String correo = claims.getSubject();
                 String rol = claims.get("rol", String.class);
 
-                var auth = new UsernamePasswordAuthenticationToken(
-                        correo, null,
-                        List.of(new SimpleGrantedAuthority("ROLE_" + rol)));
-
-                SecurityContextHolder.getContext().setAuthentication(auth);
+                if (correo != null && rol != null && !rol.isBlank()) {
+                    var auth = new UsernamePasswordAuthenticationToken(
+                            correo, null,
+                            List.of(new SimpleGrantedAuthority("ROLE_" + rol.trim().toUpperCase())));
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                } else {
+                    SecurityContextHolder.clearContext();
+                }
             } catch (JwtException | IllegalArgumentException e) {
                 SecurityContextHolder.clearContext();
             }
