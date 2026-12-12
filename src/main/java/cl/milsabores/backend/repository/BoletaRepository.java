@@ -3,6 +3,11 @@ package cl.milsabores.backend.repository;
 import cl.milsabores.backend.model.Boleta;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface BoletaRepository
-        extends JpaRepository<Boleta, Long> {
+import java.util.List;
+
+public interface BoletaRepository extends JpaRepository<Boleta, Long> {
+
+    List<Boleta> findByUsuarioCorreoOrderByFechaDesc(String correo);
+
+    List<Boleta> findAllByOrderByFechaDesc();
 }

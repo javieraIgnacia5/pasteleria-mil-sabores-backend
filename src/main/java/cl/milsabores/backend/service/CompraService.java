@@ -46,6 +46,10 @@ public class CompraService {
         boleta.setUsuario(usuario);
         boleta.setFecha(LocalDateTime.now());
         boleta.setTotal(BigDecimal.ZERO);
+        boleta.setDireccionDespacho(req.direccionDespacho());
+        boleta.setComunaDespacho(req.comunaDespacho());
+        boleta.setTelefonoContacto(req.telefonoContacto());
+        boleta.setNotasDespacho(req.notasDespacho());
         boleta = boletaRepository.save(boleta);
 
         BigDecimal total = BigDecimal.ZERO;
@@ -85,6 +89,15 @@ public class CompraService {
         boleta.setTotal(total);
         boletaRepository.save(boleta);
 
-        return new CompraResponse(boleta.getIdBoleta(), boleta.getFecha(), total, detalles);
+        return new CompraResponse(
+                boleta.getIdBoleta(),
+                boleta.getFecha(),
+                total,
+                boleta.getDireccionDespacho(),
+                boleta.getComunaDespacho(),
+                boleta.getTelefonoContacto(),
+                boleta.getNotasDespacho(),
+                detalles
+        );
     }
 }

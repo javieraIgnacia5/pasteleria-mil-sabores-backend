@@ -12,17 +12,38 @@ import java.util.List;
 public class CompraDtos {
 
     public record ItemCompra(
-            @NotNull Long idProducto,
-            @NotNull @Min(1) Integer cantidad) {}
+            @NotNull(message = "El idProducto es obligatorio")
+            Long idProducto,
+            @NotNull(message = "La cantidad es obligatoria")
+            @Min(value = 1, message = "La cantidad debe ser al menos 1")
+            Integer cantidad
+    ) {}
 
     public record CompraRequest(
-            @NotEmpty List<@Valid ItemCompra> items) {}
+            @NotEmpty(message = "Debe incluir al menos un producto")
+            @Valid
+            List<ItemCompra> items,
+            String direccionDespacho,
+            String comunaDespacho,
+            String telefonoContacto,
+            String notasDespacho
+    ) {}
 
     public record DetalleCompra(
-            String producto, Integer cantidad,
-            BigDecimal precioUnitario, BigDecimal subtotal) {}
+            String nombreProducto,
+            Integer cantidad,
+            BigDecimal precioUnitario,
+            BigDecimal subtotal
+    ) {}
 
     public record CompraResponse(
-            Long idBoleta, LocalDateTime fecha,
-            BigDecimal total, List<DetalleCompra> detalles) {}
+            Long idBoleta,
+            LocalDateTime fecha,
+            BigDecimal total,
+            String direccionDespacho,
+            String comunaDespacho,
+            String telefonoContacto,
+            String notasDespacho,
+            List<DetalleCompra> detalles
+    ) {}
 }

@@ -1,4 +1,3 @@
-
 package cl.milsabores.backend.model;
 
 import jakarta.persistence.*;
@@ -24,38 +23,41 @@ public class Boleta {
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
-    public Boleta() {
-    }
+    @Column(name = "direccion_despacho")
+    private String direccionDespacho;
 
-    public Long getIdBoleta() {
-        return idBoleta;
-    }
+    @Column(name = "comuna_despacho")
+    private String comunaDespacho;
 
-    public void setIdBoleta(Long idBoleta) {
-        this.idBoleta = idBoleta;
-    }
+    @Column(name = "telefono_contacto")
+    private String telefonoContacto;
 
-    public LocalDateTime getFecha() {
-        return fecha;
-    }
+    @Column(name = "notas_despacho")
+    private String notasDespacho;
 
-    public void setFecha(LocalDateTime fecha) {
-        this.fecha = fecha;
-    }
+    public Boleta() {}
 
-    public BigDecimal getTotal() {
-        return total;
-    }
+    public Long getIdBoleta() { return idBoleta; }
+    public void setIdBoleta(Long idBoleta) { this.idBoleta = idBoleta; }
 
-    public void setTotal(BigDecimal total) {
-        this.total = total;
-    }
+    public LocalDateTime getFecha() { return fecha; }
+    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
 
-    public Usuario getUsuario() {
-        return usuario;
-    }
+    public BigDecimal getTotal() { return total; }
+    public void setTotal(BigDecimal total) { this.total = total; }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+
+    public String getDireccionDespacho() { return direccionDespacho; }
+    public void setDireccionDespacho(String direccionDespacho) { this.direccionDespacho = direccionDespacho; }
+
+    public String getComunaDespacho() { return comunaDespacho; }
+    public void setComunaDespacho(String comunaDespacho) { this.comunaDespacho = comunaDespacho; }
+
+    public String getTelefonoContacto() { return telefonoContacto; }
+    public void setTelefonoContacto(String telefonoContacto) { this.telefonoContacto = telefonoContacto; }
+
+    public String getNotasDespacho() { return notasDespacho; }
+    public void setNotasDespacho(String notasDespacho) { this.notasDespacho = notasDespacho; }
 }

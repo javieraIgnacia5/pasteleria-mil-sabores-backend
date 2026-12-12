@@ -3,6 +3,9 @@ package cl.milsabores.backend.repository;
 import cl.milsabores.backend.model.DetalleBoleta;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface DetalleBoletaRepository
-        extends JpaRepository<DetalleBoleta, Long> {
+import java.util.List;
+
+public interface DetalleBoletaRepository extends JpaRepository<DetalleBoleta, Long> {
+
+    List<DetalleBoleta> findByBoletaIdBoleta(Long idBoleta);
 }
