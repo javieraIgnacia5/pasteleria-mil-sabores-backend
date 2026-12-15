@@ -13,7 +13,7 @@ import java.util.Optional;
 public class DetalleBoletaService {
 
     private final DetalleBoletaRepository detalleBoletaRepository;
-
+    
     public DetalleBoletaService(
             DetalleBoletaRepository detalleBoletaRepository) {
         this.detalleBoletaRepository = detalleBoletaRepository;
